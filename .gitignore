@@ -1,3 +1,11 @@
 ﻿.venv/
 __pycache__/
 .env
+
+# AWS Blocks
+.blocks-sandbox
+cdk.out/
+aws-blocks/client.js
+aws-blocks/blocks.spec.json
+
+node_modules/

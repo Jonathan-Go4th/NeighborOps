@@ -6,17 +6,17 @@ Create the local TypeScript project and reliable operational core before adding 
 
 ## Checklist
 
-- [ ] Scaffold the AWS Blocks TypeScript application and React PWA.
-- [ ] Add `.kiro/specs/neighborops` files and repository scripts.
-- [ ] Define Zod schemas for users, communities, workers, providers, requests, assignments, approvals, passes, evidence and audit events.
-- [ ] Implement the request state machine.
-- [ ] Implement local authentication and role-aware authorization.
-- [ ] Implement tenant and community isolation.
-- [ ] Add structured data Blocks and type-safe APIs.
-- [ ] Add optimistic concurrency and idempotency handling.
-- [ ] Add manual provider contribution and reviewer verification.
-- [ ] Seed plumbing, housekeeping, residents, workers and providers.
-- [ ] Write domain and authorization tests.
+- [x] Scaffold the AWS Blocks TypeScript application and React PWA.
+- [x] Add `.kiro/specs/neighborops` files and repository scripts.
+- [x] Define Zod schemas for users, communities, workers, providers, requests, assignments, approvals, passes, evidence and audit events.
+- [x] Implement the request state machine.
+- [x] Implement local authentication and role-aware authorization.
+- [x] Implement tenant and community isolation.
+- [x] Add structured data Blocks and type-safe APIs.
+- [x] Add optimistic concurrency and idempotency handling.
+- [x] Add manual provider contribution and reviewer verification.
+- [x] Seed plumbing, housekeeping, residents, workers and providers.
+- [x] Write domain and authorization tests.
 
 ## Constraints
 
