@@ -1,0 +1,105 @@
+import { Scope, AuthBasic, DistributedTable } from "@aws-blocks/blocks";
+import type { StandardSchemaV1 } from "@standard-schema/spec";
+import {
+  MaintenanceRequestSchema,
+  ServiceProviderSchema,
+  CommunitySchema,
+  UserSchema,
+  WorkerSchema,
+  AssignmentSchema,
+  AuditEventSchema,
+  ApprovalSchema,
+  GatePassSchema,
+  EvidenceSchema,
+  IdentityBindingSchema,
+  type MaintenanceRequest,
+  type ServiceProvider,
+  type Community,
+  type User,
+  type Worker,
+  type Assignment,
+  type AuditEvent,
+  type Approval,
+  type GatePass,
+  type Evidence,
+  type IdentityBinding,
+} from "../../domain/schemas.js";
+
+// Zod defaults make its input type wider than its validated output. Tables store
+// and return the validated output shape.
+const outputSchema = <T>(schema: unknown) => schema as StandardSchemaV1<T>;
+
+export const scope = new Scope("neighborops");
+
+// ---------------------------------------------------------------------------
+// Authentication — AuthBasic for Stage 1
+// Swap to AuthCognito in Stage 3 deployment without changing business logic.
+// ---------------------------------------------------------------------------
+
+export const auth = new AuthBasic(scope, "auth", {
+  passwordPolicy: { minLength: 8 } as const,
+});
+
+export const authApi = auth.createApi();
+
+// ---------------------------------------------------------------------------
+// DistributedTables — one per entity
+// Local: in-memory mock persisted to .bb-data/
+// AWS (Stage 3+): DynamoDB with the same composite keys
+// ---------------------------------------------------------------------------
+
+export const requests = new DistributedTable<MaintenanceRequest, { partitionKey: "tenantId"; sortKey: "requestId" }>(scope, "requests", {
+  schema: outputSchema<MaintenanceRequest>(MaintenanceRequestSchema),
+  key: { partitionKey: "tenantId", sortKey: "requestId" } as const,
+});
+
+export const providers = new DistributedTable<ServiceProvider, { partitionKey: "tenantId"; sortKey: "providerId" }>(scope, "providers", {
+  schema: outputSchema<ServiceProvider>(ServiceProviderSchema),
+  key: { partitionKey: "tenantId", sortKey: "providerId" } as const,
+});
+
+export const communities = new DistributedTable<Community, { partitionKey: "tenantId"; sortKey: "communityId" }>(scope, "communities", {
+  schema: outputSchema<Community>(CommunitySchema),
+  key: { partitionKey: "tenantId", sortKey: "communityId" } as const,
+});
+
+export const usersTable = new DistributedTable<User, { partitionKey: "tenantId"; sortKey: "userId" }>(scope, "users", {
+  schema: outputSchema<User>(UserSchema),
+  key: { partitionKey: "tenantId", sortKey: "userId" } as const,
+});
+
+export const workersTable = new DistributedTable<Worker, { partitionKey: "tenantId"; sortKey: "workerId" }>(scope, "workers", {
+  schema: outputSchema<Worker>(WorkerSchema),
+  key: { partitionKey: "tenantId", sortKey: "workerId" } as const,
+});
+
+export const assignments = new DistributedTable<Assignment, { partitionKey: "tenantId"; sortKey: "assignmentId" }>(scope, "assignments", {
+  schema: outputSchema<Assignment>(AssignmentSchema),
+  key: { partitionKey: "tenantId", sortKey: "assignmentId" } as const,
+});
+
+export const approvals = new DistributedTable<Approval, { partitionKey: "tenantId"; sortKey: "approvalId" }>(scope, "approvals", {
+  schema: outputSchema<Approval>(ApprovalSchema),
+  key: { partitionKey: "tenantId", sortKey: "approvalId" } as const,
+});
+
+export const gatePasses = new DistributedTable<GatePass, { partitionKey: "tenantId"; sortKey: "passId" }>(scope, "gate-passes", {
+  schema: outputSchema<GatePass>(GatePassSchema),
+  key: { partitionKey: "tenantId", sortKey: "passId" } as const,
+});
+
+export const evidence = new DistributedTable<Evidence, { partitionKey: "tenantId"; sortKey: "evidenceId" }>(scope, "evidence", {
+  schema: outputSchema<Evidence>(EvidenceSchema),
+  key: { partitionKey: "tenantId", sortKey: "evidenceId" } as const,
+});
+
+export const auditEvents = new DistributedTable<AuditEvent, { partitionKey: "tenantId"; sortKey: "eventId" }>(scope, "audit-events", {
+  schema: outputSchema<AuditEvent>(AuditEventSchema),
+  key: { partitionKey: "tenantId", sortKey: "eventId" } as const,
+});
+
+
+export const identities = new DistributedTable<IdentityBinding, { partitionKey: "authUserId" }>(scope, "identities", {
+  schema: outputSchema<IdentityBinding>(IdentityBindingSchema),
+  key: { partitionKey: "authUserId" } as const,
+});

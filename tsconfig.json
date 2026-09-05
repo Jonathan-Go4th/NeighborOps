@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
@@ -14,6 +14,6 @@
       "aws-blocks": ["./aws-blocks/client.js"]
     }
   },
-  "include": ["src/ui", "vite.config.ts"],
-  "exclude": ["node_modules", "dist", "src/domain", "src/application", "tests", "aws-blocks/scripts"]
+  "include": ["src", "aws-blocks/index.ts", "vite.config.ts"],
+  "exclude": ["node_modules", "dist", "tests", "aws-blocks/scripts"]
 }

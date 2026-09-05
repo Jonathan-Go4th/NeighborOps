@@ -3,12 +3,17 @@
   "version": "1.0.0",
   "description": "",
   "type": "module",
-  "workspaces": ["aws-blocks"],
+  "workspaces": [
+    "aws-blocks"
+  ],
   "scripts": {
     "dev": "tsx watch aws-blocks/scripts/server.ts",
     "dev:server": "tsx watch aws-blocks/scripts/server.ts",
-    "build": "vite build",
-    "test": "tsx --test tests/domain/state-machine.test.ts tests/domain/schemas.test.ts tests/authorization/authorization.test.ts",
+    "generate:client": "node --import tsx aws-blocks/scripts/generate-client.ts",
+    "build": "npm run generate:client && vite build",
+    "typecheck": "tsc --noEmit",
+    "setup:local": "node --import tsx aws-blocks/scripts/setup-local.ts",
+    "test": "node --import tsx --test tests/domain/state-machine.test.ts tests/domain/schemas.test.ts tests/authorization/authorization.test.ts tests/integration/identity-and-community.test.ts",
     "test:smoke": "playwright test tests/smoke/app.test.ts",
     "sandbox": "tsx aws-blocks/scripts/sandbox.ts",
     "sandbox:destroy": "tsx -C cdk aws-blocks/scripts/sandbox-destroy.ts",
@@ -17,9 +22,13 @@
     "destroy": "tsx aws-blocks/scripts/destroy.ts"
   },
   "dependencies": {
-    "@aws-blocks/blocks": "*"
+    "@aws-blocks/blocks": "*",
+    "@standard-schema/spec": "^1.1.0",
+    "uuid": "^14.0.2",
+    "zod": "^4.5.4"
   },
   "devDependencies": {
+    "@playwright/test": "^1.63.0",
     "@types/node": "^20.0.0",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
@@ -27,7 +36,6 @@
     "aws-cdk-lib": "2.257.0",
     "constructs": "^10.6.0",
     "esbuild": "^0.27.1",
-    "playwright": "^1.63.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "tsx": "^4.7.0",

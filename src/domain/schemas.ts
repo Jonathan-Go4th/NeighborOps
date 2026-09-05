@@ -348,3 +348,11 @@ export const ReviewProviderCommandSchema = z.object({
   whatsappConsent: z.boolean().optional(),
 });
 export type ReviewProviderCommand = z.infer<typeof ReviewProviderCommandSchema>;
+
+// Written only by the local operator provisioning command, never by public signup.
+export const IdentityBindingSchema = z.object({
+  authUserId: IdSchema,
+  tenantId: IdSchema,
+  userId: IdSchema,
+});
+export type IdentityBinding = z.infer<typeof IdentityBindingSchema>;
