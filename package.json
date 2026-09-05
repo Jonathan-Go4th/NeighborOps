@@ -1,42 +1,48 @@
-﻿{
-    "name":  "neighborops",
-    "version":  "1.0.0",
-    "description":  "",
-    "main":  "index.js",
-    "scripts":  {
-                    "test":  "tsx --test tests/domain/state-machine.test.ts tests/domain/schemas.test.ts tests/authorization/authorization.test.ts",
-                    "sandbox":  "tsx aws-blocks/scripts/sandbox.ts",
-                    "sandbox:destroy":  "tsx -C cdk aws-blocks/scripts/sandbox-destroy.ts",
-                    "sandbox:console":  "tsx aws-blocks/scripts/console.ts",
-                    "deploy":  "tsx aws-blocks/scripts/deploy.ts",
-                    "destroy":  "tsx aws-blocks/scripts/destroy.ts",
-                    "dev:server":  "tsx watch aws-blocks/scripts/server.ts"
-                },
-    "repository":  {
-                       "type":  "git",
-                       "url":  "git+https://github.com/Jonathan-Go4th/NeighborOps.git"
-                   },
-    "keywords":  [
-
-                 ],
-    "author":  "",
-    "license":  "ISC",
-    "type":  "module",
-    "bugs":  {
-                 "url":  "https://github.com/Jonathan-Go4th/NeighborOps/issues"
-             },
-    "homepage":  "https://github.com/Jonathan-Go4th/NeighborOps#readme",
-    "workspaces":  [
-                       "aws-blocks"
-                   ],
-    "dependencies":  {
-                         "@aws-blocks/blocks":  "*"
-                     },
-    "devDependencies":  {
-                            "aws-cdk-lib":  "2.257.0",
-                            "constructs":  "^10.6.0",
-                            "tsx":  "^4.7.0",
-                            "esbuild":  "^0.27.1",
-                            "@types/node":  "^20.0.0"
-                        }
+{
+  "name": "neighborops",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "workspaces": ["aws-blocks"],
+  "scripts": {
+    "dev": "tsx watch aws-blocks/scripts/server.ts",
+    "dev:server": "tsx watch aws-blocks/scripts/server.ts",
+    "build": "vite build",
+    "test": "tsx --test tests/domain/state-machine.test.ts tests/domain/schemas.test.ts tests/authorization/authorization.test.ts",
+    "test:smoke": "playwright test tests/smoke/app.test.ts",
+    "sandbox": "tsx aws-blocks/scripts/sandbox.ts",
+    "sandbox:destroy": "tsx -C cdk aws-blocks/scripts/sandbox-destroy.ts",
+    "sandbox:console": "tsx aws-blocks/scripts/console.ts",
+    "deploy": "tsx aws-blocks/scripts/deploy.ts",
+    "destroy": "tsx aws-blocks/scripts/destroy.ts"
+  },
+  "dependencies": {
+    "@aws-blocks/blocks": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "aws-cdk-lib": "2.257.0",
+    "constructs": "^10.6.0",
+    "esbuild": "^0.27.1",
+    "playwright": "^1.63.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "tsx": "^4.7.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jonathan-Go4th/NeighborOps.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Jonathan-Go4th/NeighborOps/issues"
+  },
+  "homepage": "https://github.com/Jonathan-Go4th/NeighborOps#readme",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }
