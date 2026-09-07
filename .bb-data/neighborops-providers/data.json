@@ -1,0 +1,92 @@
+[
+  [
+    "[\"tenant-amc-001\",\"provider-001\"]",
+    {
+      "tenantId": "tenant-amc-001",
+      "providerId": "provider-001",
+      "name": "Suresh Plumbing Works",
+      "phone": "+91-9876543212",
+      "whatsappNumber": "+91-9876543212",
+      "serviceCategories": [
+        "PLUMBING"
+      ],
+      "languages": [
+        "hi",
+        "en"
+      ],
+      "serviceArea": "Koramangala, HSR Layout",
+      "authorizedCommunityIds": [
+        "community-maple-heights",
+        "community-cedar-grove"
+      ],
+      "source": "AMC_ROSTER",
+      "status": "APPROVED",
+      "verifiedByUserId": "user-manager-001",
+      "verifiedAt": "2026-08-31T10:00:00.000Z",
+      "whatsappConsent": true,
+      "consentRecordedAt": "2026-08-31T10:00:00.000Z",
+      "completedJobCount": 12,
+      "createdAt": "2026-08-31T10:00:00.000Z",
+      "version": 0
+    }
+  ],
+  [
+    "[\"tenant-amc-001\",\"provider-002\"]",
+    {
+      "tenantId": "tenant-amc-001",
+      "providerId": "provider-002",
+      "name": "Anand Electricals",
+      "phone": "+91-9876500001",
+      "whatsappNumber": "+91-9876500001",
+      "serviceCategories": [
+        "ELECTRICAL"
+      ],
+      "languages": [
+        "kn",
+        "en"
+      ],
+      "serviceArea": "Koramangala",
+      "authorizedCommunityIds": [
+        "community-maple-heights"
+      ],
+      "source": "COMMUNITY_CONTRIBUTED",
+      "contributedByUserId": "user-resident-001",
+      "contributedAt": "2026-08-31T10:00:00.000Z",
+      "status": "APPROVED",
+      "verifiedByUserId": "user-reviewer-001",
+      "verifiedAt": "2026-08-31T10:00:00.000Z",
+      "whatsappConsent": true,
+      "consentRecordedAt": "2026-08-31T10:00:00.000Z",
+      "completedJobCount": 3,
+      "createdAt": "2026-08-31T10:00:00.000Z",
+      "version": 0
+    }
+  ],
+  [
+    "[\"tenant-amc-001\",\"provider-003\"]",
+    {
+      "tenantId": "tenant-amc-001",
+      "providerId": "provider-003",
+      "name": "Rajesh Plumber",
+      "phone": "+91-9876500002",
+      "serviceCategories": [
+        "PLUMBING"
+      ],
+      "languages": [
+        "kn"
+      ],
+      "serviceArea": "HSR Layout",
+      "authorizedCommunityIds": [
+        "community-cedar-grove"
+      ],
+      "source": "COMMUNITY_CONTRIBUTED",
+      "contributedByUserId": "user-resident-002",
+      "contributedAt": "2026-08-31T10:00:00.000Z",
+      "status": "PENDING_VERIFICATION",
+      "whatsappConsent": false,
+      "completedJobCount": 0,
+      "createdAt": "2026-08-31T10:00:00.000Z",
+      "version": 0
+    }
+  ]
+]

@@ -1,0 +1,58 @@
+[
+  [
+    "[\"tenant-amc-001\",\"request-001\"]",
+    {
+      "tenantId": "tenant-amc-001",
+      "requestId": "request-001",
+      "type": "MAINTENANCE",
+      "category": "PLUMBING",
+      "status": "SUBMITTED",
+      "submittedByUserId": "user-resident-001",
+      "submittedForCommunityId": "community-maple-heights",
+      "location": {
+        "communityId": "community-maple-heights",
+        "tower": "B",
+        "floor": 3,
+        "description": "Lift lobby near fire exit"
+      },
+      "originalMessage": "Water leaking near Tower B lift",
+      "originalLanguage": "kn",
+      "workingDescription": "Water leaking near Tower B lift",
+      "urgency": "NORMAL",
+      "requiresHumanReview": false,
+      "missingFields": [],
+      "offerCount": 0,
+      "createdAt": "2026-08-31T10:00:00.000Z",
+      "updatedAt": "2026-08-31T10:00:00.000Z",
+      "version": 0
+    }
+  ],
+  [
+    "[\"tenant-amc-001\",\"request-002\"]",
+    {
+      "tenantId": "tenant-amc-001",
+      "requestId": "request-002",
+      "type": "MAINTENANCE",
+      "category": "HOUSEKEEPING",
+      "status": "OFFERED",
+      "submittedByUserId": "user-resident-002",
+      "submittedForCommunityId": "community-cedar-grove",
+      "location": {
+        "communityId": "community-cedar-grove",
+        "description": "Main entrance lobby"
+      },
+      "originalMessage": "Cleaning needed at main entrance lobby",
+      "originalLanguage": "hi",
+      "workingDescription": "Cleaning needed at main entrance lobby",
+      "urgency": "NORMAL",
+      "requiresHumanReview": false,
+      "missingFields": [],
+      "offerCount": 1,
+      "lastOfferedAt": "2026-08-31T10:00:00.000Z",
+      "assignedWorkerId": "worker-002",
+      "createdAt": "2026-08-31T10:00:00.000Z",
+      "updatedAt": "2026-08-31T10:00:00.000Z",
+      "version": 1
+    }
+  ]
+]

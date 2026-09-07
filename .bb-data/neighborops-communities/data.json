@@ -1,0 +1,28 @@
+[
+  [
+    "[\"tenant-amc-001\",\"community-maple-heights\"]",
+    {
+      "tenantId": "tenant-amc-001",
+      "communityId": "community-maple-heights",
+      "name": "Maple Heights",
+      "address": "15th Cross, Koramangala",
+      "city": "Bengaluru",
+      "amcId": "tenant-amc-001",
+      "createdAt": "2026-08-31T10:00:00.000Z",
+      "version": 0
+    }
+  ],
+  [
+    "[\"tenant-amc-001\",\"community-cedar-grove\"]",
+    {
+      "tenantId": "tenant-amc-001",
+      "communityId": "community-cedar-grove",
+      "name": "Cedar Grove",
+      "address": "HSR Layout, Sector 4",
+      "city": "Bengaluru",
+      "amcId": "tenant-amc-001",
+      "createdAt": "2026-08-31T10:00:00.000Z",
+      "version": 0
+    }
+  ]
+]

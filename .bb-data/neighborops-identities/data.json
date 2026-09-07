@@ -1,0 +1,58 @@
+[
+  [
+    "[\"priya.demo\"]",
+    {
+      "authUserId": "priya.demo",
+      "tenantId": "tenant-amc-001",
+      "userId": "user-resident-001"
+    }
+  ],
+  [
+    "[\"ravi.demo\"]",
+    {
+      "authUserId": "ravi.demo",
+      "tenantId": "tenant-amc-001",
+      "userId": "user-resident-002"
+    }
+  ],
+  [
+    "[\"suresh.demo\"]",
+    {
+      "authUserId": "suresh.demo",
+      "tenantId": "tenant-amc-001",
+      "userId": "user-worker-001"
+    }
+  ],
+  [
+    "[\"lakshmi.demo\"]",
+    {
+      "authUserId": "lakshmi.demo",
+      "tenantId": "tenant-amc-001",
+      "userId": "user-worker-002"
+    }
+  ],
+  [
+    "[\"manager.demo\"]",
+    {
+      "authUserId": "manager.demo",
+      "tenantId": "tenant-amc-001",
+      "userId": "user-manager-001"
+    }
+  ],
+  [
+    "[\"reviewer.demo\"]",
+    {
+      "authUserId": "reviewer.demo",
+      "tenantId": "tenant-amc-001",
+      "userId": "user-reviewer-001"
+    }
+  ],
+  [
+    "[\"guard.demo\"]",
+    {
+      "authUserId": "guard.demo",
+      "tenantId": "tenant-amc-001",
+      "userId": "user-guard-001"
+    }
+  ]
+]

@@ -117,6 +117,62 @@ export function isProviderEligibleForRouting(provider: {
   return true;
 }
 
+export function canAssignWork(role: Role): boolean {
+  return role === "AMC_MANAGER" || role === "PLATFORM_ADMIN";
+}
+
+export function canValidateRequest(role: Role): boolean {
+  return role === "AMC_MANAGER" || role === "PLATFORM_ADMIN" || role === "ASSOCIATION_REVIEWER";
+}
+
+export function canSubmitEvidence(role: Role): boolean {
+  return role === "WORKER" || role === "AMC_MANAGER" || role === "PLATFORM_ADMIN";
+}
+
+export function canConfirmResolution(role: Role): boolean {
+  return (
+    role === "RESIDENT" ||
+    role === "TRUSTED_DELEGATE" ||
+    role === "AMC_MANAGER" ||
+    role === "PLATFORM_ADMIN"
+  );
+}
+
+export function canRequestApproval(role: Role): boolean {
+  return role === "WORKER" || role === "AMC_MANAGER" || role === "PLATFORM_ADMIN";
+}
+
+export function canGenerateDigest(role: Role): boolean {
+  return (
+    role === "AMC_MANAGER" ||
+    role === "ASSOCIATION_REVIEWER" ||
+    role === "PLATFORM_ADMIN"
+  );
+}
+
+export function canViewWorkerInbox(role: Role): boolean {
+  return role === "WORKER" || role === "AMC_MANAGER" || role === "PLATFORM_ADMIN";
+}
+
+export function canProvideInfo(role: Role): boolean {
+  return (
+    role === "RESIDENT" ||
+    role === "TRUSTED_DELEGATE" ||
+    role === "AMC_MANAGER" ||
+    role === "PLATFORM_ADMIN"
+  );
+}
+
+export function canUseAgentCoordinator(role: Role): boolean {
+  return (
+    role === "RESIDENT" ||
+    role === "TRUSTED_DELEGATE" ||
+    role === "WORKER" ||
+    role === "AMC_MANAGER" ||
+    role === "PLATFORM_ADMIN"
+  );
+}
+
 export function requireRole(
   actorRole: Role,
   check: (role: Role) => boolean,

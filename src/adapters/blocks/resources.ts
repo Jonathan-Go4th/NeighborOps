@@ -12,6 +12,9 @@ import {
   GatePassSchema,
   EvidenceSchema,
   IdentityBindingSchema,
+  NotificationSchema,
+  DigestSchema,
+  AgentTurnSchema,
   type MaintenanceRequest,
   type ServiceProvider,
   type Community,
@@ -23,6 +26,9 @@ import {
   type GatePass,
   type Evidence,
   type IdentityBinding,
+  type Notification,
+  type Digest,
+  type AgentTurn,
 } from "../../domain/schemas.js";
 
 // Zod defaults make its input type wider than its validated output. Tables store
@@ -102,4 +108,19 @@ export const auditEvents = new DistributedTable<AuditEvent, { partitionKey: "ten
 export const identities = new DistributedTable<IdentityBinding, { partitionKey: "authUserId" }>(scope, "identities", {
   schema: outputSchema<IdentityBinding>(IdentityBindingSchema),
   key: { partitionKey: "authUserId" } as const,
+});
+
+export const notificationsTable = new DistributedTable<Notification, { partitionKey: "tenantId"; sortKey: "notificationId" }>(scope, "notifications", {
+  schema: outputSchema<Notification>(NotificationSchema),
+  key: { partitionKey: "tenantId", sortKey: "notificationId" } as const,
+});
+
+export const digestsTable = new DistributedTable<Digest, { partitionKey: "tenantId"; sortKey: "digestId" }>(scope, "digests", {
+  schema: outputSchema<Digest>(DigestSchema),
+  key: { partitionKey: "tenantId", sortKey: "digestId" } as const,
+});
+
+export const agentTurnsTable = new DistributedTable<AgentTurn, { partitionKey: "tenantId"; sortKey: "turnId" }>(scope, "agent-turns", {
+  schema: outputSchema<AgentTurn>(AgentTurnSchema),
+  key: { partitionKey: "tenantId", sortKey: "turnId" } as const,
 });

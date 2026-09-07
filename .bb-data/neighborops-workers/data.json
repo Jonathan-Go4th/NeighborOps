@@ -1,0 +1,48 @@
+[
+  [
+    "[\"tenant-amc-001\",\"worker-001\"]",
+    {
+      "tenantId": "tenant-amc-001",
+      "workerId": "worker-001",
+      "userId": "user-worker-001",
+      "skills": [
+        "PLUMBING"
+      ],
+      "authorizedCommunityIds": [
+        "community-maple-heights",
+        "community-cedar-grove"
+      ],
+      "languages": [
+        "hi",
+        "en"
+      ],
+      "active": true,
+      "currentLoad": 0,
+      "createdAt": "2026-08-31T10:00:00.000Z",
+      "version": 0
+    }
+  ],
+  [
+    "[\"tenant-amc-001\",\"worker-002\"]",
+    {
+      "tenantId": "tenant-amc-001",
+      "workerId": "worker-002",
+      "userId": "user-worker-002",
+      "skills": [
+        "HOUSEKEEPING",
+        "COMMON_AREA_INCIDENT"
+      ],
+      "authorizedCommunityIds": [
+        "community-maple-heights"
+      ],
+      "languages": [
+        "kn",
+        "en"
+      ],
+      "active": true,
+      "currentLoad": 0,
+      "createdAt": "2026-08-31T10:00:00.000Z",
+      "version": 0
+    }
+  ]
+]

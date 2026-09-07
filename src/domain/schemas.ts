@@ -356,3 +356,257 @@ export const IdentityBindingSchema = z.object({
   userId: IdSchema,
 });
 export type IdentityBinding = z.infer<typeof IdentityBindingSchema>;
+
+// ---------------------------------------------------------------------------
+// Commands — Task 2 additions
+// ---------------------------------------------------------------------------
+
+export const AssignWorkerCommandSchema = z.object({
+  idempotencyKey: IdempotencyKeySchema,
+  requestId: IdSchema,
+  workerId: IdSchema,
+  note: z.string().max(500).optional(),
+});
+export type AssignWorkerCommand = z.infer<typeof AssignWorkerCommandSchema>;
+
+export const AssignProviderCommandSchema = z.object({
+  idempotencyKey: IdempotencyKeySchema,
+  requestId: IdSchema,
+  providerId: IdSchema,
+  note: z.string().max(500).optional(),
+});
+export type AssignProviderCommand = z.infer<typeof AssignProviderCommandSchema>;
+
+export const RespondToAssignmentCommandSchema = z.object({
+  idempotencyKey: IdempotencyKeySchema,
+  assignmentId: IdSchema,
+  response: z.enum(["ACCEPT", "REJECT"]),
+  rejectionReason: z.string().max(500).optional(),
+});
+export type RespondToAssignmentCommand = z.infer<typeof RespondToAssignmentCommandSchema>;
+
+export const UpdateProgressCommandSchema = z.object({
+  idempotencyKey: IdempotencyKeySchema,
+  requestId: IdSchema,
+  note: z.string().min(1).max(1000),
+});
+export type UpdateProgressCommand = z.infer<typeof UpdateProgressCommandSchema>;
+
+export const SubmitEvidenceCommandSchema = z.object({
+  idempotencyKey: IdempotencyKeySchema,
+  requestId: IdSchema,
+  type: EvidenceTypeSchema,
+  storageKey: z.string().min(1).max(500),
+  contentType: z.string().max(100),
+  fileSizeBytes: z.number().int().positive().max(52_428_800), // 50 MB
+  description: z.string().max(300).optional(),
+  checksum: z.string().max(64).optional(),
+});
+export type SubmitEvidenceCommand = z.infer<typeof SubmitEvidenceCommandSchema>;
+
+export const ConfirmResolutionCommandSchema = z.object({
+  idempotencyKey: IdempotencyKeySchema,
+  requestId: IdSchema,
+  feedback: z.string().max(500).optional(),
+});
+export type ConfirmResolutionCommand = z.infer<typeof ConfirmResolutionCommandSchema>;
+
+export const DisputeResolutionCommandSchema = z.object({
+  idempotencyKey: IdempotencyKeySchema,
+  requestId: IdSchema,
+  reason: z.string().min(1).max(1000),
+});
+export type DisputeResolutionCommand = z.infer<typeof DisputeResolutionCommandSchema>;
+
+export const RequestApprovalCommandSchema = z.object({
+  idempotencyKey: IdempotencyKeySchema,
+  requestId: IdSchema,
+  reason: z.string().min(1).max(1000),
+  amountInRupees: z.number().nonnegative().optional(),
+});
+export type RequestApprovalCommand = z.infer<typeof RequestApprovalCommandSchema>;
+
+export const DecideApprovalCommandSchema = z.object({
+  idempotencyKey: IdempotencyKeySchema,
+  approvalId: IdSchema,
+  decision: z.enum(["APPROVE", "REJECT"]),
+  notes: z.string().max(500).optional(),
+});
+export type DecideApprovalCommand = z.infer<typeof DecideApprovalCommandSchema>;
+
+export const CreateGatePassCommandSchema = z.object({
+  idempotencyKey: IdempotencyKeySchema,
+  communityId: IdSchema,
+  type: GatePassTypeSchema,
+  visitorName: z.string().max(200).optional(),
+  visitorPhone: z.string().max(20).optional(),
+  vehicleNumber: z.string().max(30).optional(),
+  purposeDescription: z.string().max(300).optional(),
+  unitBeingVisited: z.string().min(1).max(20),
+  validFrom: TimestampSchema,
+  validUntil: TimestampSchema,
+  singleEntry: z.boolean().default(true),
+  requestId: IdSchema.optional(),
+});
+export type CreateGatePassCommand = z.infer<typeof CreateGatePassCommandSchema>;
+
+export const RevokeGatePassCommandSchema = z.object({
+  idempotencyKey: IdempotencyKeySchema,
+  passId: IdSchema,
+});
+export type RevokeGatePassCommand = z.infer<typeof RevokeGatePassCommandSchema>;
+
+export const RecordGateEntryCommandSchema = z.object({
+  idempotencyKey: IdempotencyKeySchema,
+  passId: IdSchema,
+  action: z.enum(["ENTRY", "EXIT"]),
+});
+export type RecordGateEntryCommand = z.infer<typeof RecordGateEntryCommandSchema>;
+
+export const EscalateRequestCommandSchema = z.object({
+  idempotencyKey: IdempotencyKeySchema,
+  requestId: IdSchema,
+  reason: z.string().min(1).max(1000),
+});
+export type EscalateRequestCommand = z.infer<typeof EscalateRequestCommandSchema>;
+
+export const CancelRequestCommandSchema = z.object({
+  idempotencyKey: IdempotencyKeySchema,
+  requestId: IdSchema,
+  reason: z.string().min(1).max(500).optional(),
+});
+export type CancelRequestCommand = z.infer<typeof CancelRequestCommandSchema>;
+
+export const ReassignCommandSchema = z.object({
+  idempotencyKey: IdempotencyKeySchema,
+  requestId: IdSchema,
+  toWorkerId: IdSchema.optional(),
+  toProviderId: IdSchema.optional(),
+  reason: z.string().min(1).max(500),
+});
+export type ReassignCommand = z.infer<typeof ReassignCommandSchema>;
+
+export const ProvideInfoCommandSchema = z.object({
+  idempotencyKey: IdempotencyKeySchema,
+  requestId: IdSchema,
+  updates: z.record(z.string(), z.string()),
+  updatedMessage: z.string().min(1).max(2000).optional(),
+});
+export type ProvideInfoCommand = z.infer<typeof ProvideInfoCommandSchema>;
+
+// ---------------------------------------------------------------------------
+// Notification
+// ---------------------------------------------------------------------------
+
+export const NotificationChannelSchema = z.enum(["WHATSAPP", "IN_APP", "SMS"]);
+export type NotificationChannel = z.infer<typeof NotificationChannelSchema>;
+
+export const NotificationStatusSchema = z.enum(["PENDING", "SENT", "FAILED", "DEAD_LETTER"]);
+export type NotificationStatus = z.infer<typeof NotificationStatusSchema>;
+
+export const NotificationSchema = z.object({
+  tenantId: IdSchema,
+  notificationId: IdSchema,
+  channel: NotificationChannelSchema,
+  recipientUserId: IdSchema,
+  recipientPhone: z.string().max(20).optional(),
+  templateKey: z.string().min(1).max(100),
+  language: z.enum(["en", "kn", "hi"]),
+  payload: z.record(z.string(), z.string()),
+  status: NotificationStatusSchema,
+  attempts: z.number().int().nonnegative().default(0),
+  lastAttemptAt: TimestampSchema.optional(),
+  sentAt: TimestampSchema.optional(),
+  errorMessage: z.string().max(500).optional(),
+  createdAt: TimestampSchema,
+});
+export type Notification = z.infer<typeof NotificationSchema>;
+
+// ---------------------------------------------------------------------------
+// Digest / Recurring-issue aggregation
+// ---------------------------------------------------------------------------
+
+export const RecurringIssueSchema = z.object({
+  tenantId: IdSchema,
+  issueId: IdSchema,
+  communityId: IdSchema,
+  category: ServiceCategorySchema,
+  theme: z.string().min(1).max(200),
+  affectedAreas: z.array(z.string()).default([]),
+  requestIds: z.array(IdSchema).default([]),
+  count: z.number().int().positive(),
+  firstSeenAt: TimestampSchema,
+  lastSeenAt: TimestampSchema,
+  recommendedAction: z.string().max(500).optional(),
+  resolvedCount: z.number().int().nonnegative().default(0),
+});
+export type RecurringIssue = z.infer<typeof RecurringIssueSchema>;
+
+export const DigestSchema = z.object({
+  tenantId: IdSchema,
+  digestId: IdSchema,
+  communityId: IdSchema,
+  periodStart: TimestampSchema,
+  periodEnd: TimestampSchema,
+  totalRequests: z.number().int().nonnegative(),
+  resolvedRequests: z.number().int().nonnegative(),
+  escalatedRequests: z.number().int().nonnegative(),
+  openRequests: z.number().int().nonnegative(),
+  recurringIssues: z.array(RecurringIssueSchema).default([]),
+  themes: z.array(z.string()).default([]),
+  generatedAt: TimestampSchema,
+  generatedByUserId: IdSchema,
+});
+export type Digest = z.infer<typeof DigestSchema>;
+
+// ---------------------------------------------------------------------------
+// Agent turn — agentic coordination trace
+// ---------------------------------------------------------------------------
+
+export const AgentTurnSchema = z.object({
+  tenantId: IdSchema,
+  turnId: IdSchema,
+  sessionId: IdSchema,
+  requestId: IdSchema.optional(),
+  actorUserId: IdSchema,
+  inputText: z.string().max(2000),
+  inputLanguage: z.enum(["en", "kn", "hi"]),
+  translatedText: z.string().max(2000).optional(),
+  detectedIntent: z.string().max(100).optional(),
+  missingFields: z.array(z.string()).default([]),
+  proposedCommand: z.string().max(100).optional(),
+  proposedPayload: z.record(z.string(), z.unknown()).default({}),
+  requiresHumanApproval: z.boolean().default(false),
+  approvalReason: z.string().max(500).optional(),
+  commandExecuted: z.boolean().default(false),
+  commandResult: z.record(z.string(), z.unknown()).default({}),
+  responseText: z.string().max(2000).optional(),
+  responseLanguage: z.enum(["en", "kn", "hi"]),
+  createdAt: TimestampSchema,
+});
+export type AgentTurn = z.infer<typeof AgentTurnSchema>;
+
+// ---------------------------------------------------------------------------
+// Job schedule (local background jobs)
+// ---------------------------------------------------------------------------
+
+export const ScheduledJobTypeSchema = z.enum([
+  "REMINDER",
+  "ASSIGNMENT_TIMEOUT",
+  "REQUEST_EXPIRY",
+  "DIGEST_GENERATION",
+]);
+export type ScheduledJobType = z.infer<typeof ScheduledJobTypeSchema>;
+
+export const ScheduledJobSchema = z.object({
+  tenantId: IdSchema,
+  jobId: IdSchema,
+  jobType: ScheduledJobTypeSchema,
+  subjectId: IdSchema,
+  scheduledAt: TimestampSchema,
+  processedAt: TimestampSchema.optional(),
+  cancelled: z.boolean().default(false),
+  payload: z.record(z.string(), z.unknown()).default({}),
+  createdAt: TimestampSchema,
+});
+export type ScheduledJob = z.infer<typeof ScheduledJobSchema>;

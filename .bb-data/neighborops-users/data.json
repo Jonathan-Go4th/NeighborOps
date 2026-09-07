@@ -1,0 +1,111 @@
+[
+  [
+    "[\"tenant-amc-001\",\"user-resident-001\"]",
+    {
+      "tenantId": "tenant-amc-001",
+      "userId": "user-resident-001",
+      "username": "priya.sharma",
+      "displayName": "Priya Sharma",
+      "role": "RESIDENT",
+      "communityId": "community-maple-heights",
+      "language": "kn",
+      "phone": "+91-9876543210",
+      "active": true,
+      "createdAt": "2026-08-31T10:00:00.000Z",
+      "version": 0
+    }
+  ],
+  [
+    "[\"tenant-amc-001\",\"user-resident-002\"]",
+    {
+      "tenantId": "tenant-amc-001",
+      "userId": "user-resident-002",
+      "username": "ravi.kumar",
+      "displayName": "Ravi Kumar",
+      "role": "RESIDENT",
+      "communityId": "community-cedar-grove",
+      "language": "hi",
+      "phone": "+91-9876543211",
+      "active": true,
+      "createdAt": "2026-08-31T10:00:00.000Z",
+      "version": 0
+    }
+  ],
+  [
+    "[\"tenant-amc-001\",\"user-worker-001\"]",
+    {
+      "tenantId": "tenant-amc-001",
+      "userId": "user-worker-001",
+      "username": "suresh.plumber",
+      "displayName": "Suresh (Plumber)",
+      "role": "WORKER",
+      "communityId": "community-maple-heights",
+      "language": "hi",
+      "phone": "+91-9876543212",
+      "active": true,
+      "createdAt": "2026-08-31T10:00:00.000Z",
+      "version": 0
+    }
+  ],
+  [
+    "[\"tenant-amc-001\",\"user-worker-002\"]",
+    {
+      "tenantId": "tenant-amc-001",
+      "userId": "user-worker-002",
+      "username": "lakshmi.hk",
+      "displayName": "Lakshmi (Housekeeping)",
+      "role": "WORKER",
+      "communityId": "community-maple-heights",
+      "language": "kn",
+      "phone": "+91-9876543213",
+      "active": true,
+      "createdAt": "2026-08-31T10:00:00.000Z",
+      "version": 0
+    }
+  ],
+  [
+    "[\"tenant-amc-001\",\"user-manager-001\"]",
+    {
+      "tenantId": "tenant-amc-001",
+      "userId": "user-manager-001",
+      "username": "amc.manager",
+      "displayName": "AMC Manager",
+      "role": "AMC_MANAGER",
+      "language": "en",
+      "active": true,
+      "createdAt": "2026-08-31T10:00:00.000Z",
+      "version": 0
+    }
+  ],
+  [
+    "[\"tenant-amc-001\",\"user-reviewer-001\"]",
+    {
+      "tenantId": "tenant-amc-001",
+      "userId": "user-reviewer-001",
+      "username": "association.reviewer",
+      "displayName": "Association Reviewer",
+      "role": "ASSOCIATION_REVIEWER",
+      "communityId": "community-maple-heights",
+      "language": "en",
+      "active": true,
+      "createdAt": "2026-08-31T10:00:00.000Z",
+      "version": 0
+    }
+  ],
+  [
+    "[\"tenant-amc-001\",\"user-guard-001\"]",
+    {
+      "tenantId": "tenant-amc-001",
+      "userId": "user-guard-001",
+      "username": "guard.ramu",
+      "displayName": "Ramu (Guard)",
+      "role": "SECURITY_GUARD",
+      "communityId": "community-maple-heights",
+      "language": "kn",
+      "phone": "+91-9876543214",
+      "active": true,
+      "createdAt": "2026-08-31T10:00:00.000Z",
+      "version": 0
+    }
+  ]
+]
