@@ -8,7 +8,7 @@
 
 ## 1. Architecture Summary
 
-NeighborOps should use a **serverless, event-driven AWS architecture** deployed primarily in the **Asia Pacific (Mumbai) region (`ap-south-1`)**.
+NeighborOps should use a **serverless, event-driven AWS architecture** deployed primarily in the **US East (N. Virginia) region (`us-east-1`)**.
 
 The system is designed around one cost and reliability principle:
 

@@ -7,7 +7,7 @@ Deploy the local MVP to an AWS development environment and verify parity with lo
 ## Checklist
 
 - [ ] Configure AWS credentials outside the repository.
-- [ ] Bootstrap CDK in the target account and `ap-south-1`.
+- [ ] Bootstrap CDK in the target account and `us-east-1`.
 - [ ] Deploy a sandbox and then a development environment.
 - [ ] Verify Cognito authentication and role claims.
 - [ ] Verify DynamoDB or the selected managed data Block.
