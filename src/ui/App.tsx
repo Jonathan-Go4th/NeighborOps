@@ -348,6 +348,36 @@ function SubmitRequestForm({ profile, onDone }: { profile: Profile; onDone: () =
 }
 
 // ---------------------------------------------------------------------------
+// EvidenceViewer — fetches evidence records for a request and shows
+// download links. Used in the confirm/dispute flow.
+// ---------------------------------------------------------------------------
+function EvidenceViewer({ requestId }: { requestId: string }) {
+  const [items, setItems] = useState<{ evidenceId: string; type: string; description?: string }[]>([]);
+
+  useEffect(() => {
+    (api as any).listEvidence(requestId)
+      .then((rows: { evidenceId: string; type: string; description?: string }[]) => setItems(rows ?? []))
+      .catch(() => { /* evidence may not load if role is restricted */ });
+  }, [requestId]);
+
+  if (items.length === 0) return null;
+
+  return (
+    <div style={{ width: "100%", marginBottom: "0.4rem" }}>
+      {items.map((ev) => (
+        <Btn key={ev.evidenceId} variant="ghost" size="xs"
+          onClick={async () => {
+            const r = await (api as any).getEvidenceDownloadToken(ev.evidenceId);
+            window.open(r.downloadUrl, "_blank");
+          }}>
+          📷 View {ev.type} evidence{ev.description ? ` — ${ev.description}` : ""}
+        </Btn>
+      ))}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // View: Request list with status
 // ---------------------------------------------------------------------------
 function RequestCard({ req, profile, onRefresh }: { req: Request; profile: Profile; onRefresh: () => void }) {
@@ -406,6 +436,7 @@ function RequestCard({ req, profile, onRefresh }: { req: Request; profile: Profi
           {/* Resident: confirm or dispute */}
           {req.status === "EVIDENCE_SUBMITTED" && (
             <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "0.5rem" }}>
+              <EvidenceViewer requestId={req.requestId} />
               <Input value={feedback} onChange={setFeedback} placeholder="Optional feedback…" />
               <Btn onClick={() => act(() => (api as any).confirmResolution({ idempotencyKey: `conf-${Date.now()}`, requestId: req.requestId, feedback }))} disabled={loading}>
                 ✅ Confirm done
@@ -508,6 +539,8 @@ function WorkerInbox({ profile, onRefresh }: { profile: Profile; onRefresh: () =
   const [error, setError] = useState("");
   const [activeRequest, setActiveRequest] = useState<Request | null>(null);
   const [evidenceDesc, setEvidenceDesc] = useState("");
+  const [evidenceFile, setEvidenceFile] = useState<File | null>(null);
+  const [lastEvidenceId, setLastEvidenceId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true); setError("");
@@ -571,23 +604,51 @@ function WorkerInbox({ profile, onRefresh }: { profile: Profile; onRefresh: () =
 
           {req.status === "IN_PROGRESS" && (
             <div style={{ marginTop: "0.5rem" }}>
-              <Field label="Evidence description">
+              <Field label="Evidence photo / document">
+                <input
+                  type="file"
+                  accept="image/*,application/pdf"
+                  onChange={(e) => setEvidenceFile(e.target.files?.[0] ?? null)}
+                  style={{ fontSize: "0.82rem", marginBottom: "0.35rem", display: "block" }}
+                />
                 <Input value={evidenceDesc} onChange={setEvidenceDesc} placeholder="What was done?" />
               </Field>
               <Btn onClick={() => act(async () => {
-                await (api as any).submitEvidence({
+                // 1. Get a pre-signed upload URL from the FileBucket.
+                const slot = await (api as any).getEvidenceUploadToken(req.requestId);
+                // 2. Upload the file bytes directly to the pre-signed URL.
+                if (evidenceFile) {
+                  await fetch(slot.uploadUrl, {
+                    method: "PUT",
+                    body: evidenceFile,
+                    headers: { "Content-Type": evidenceFile.type || "application/octet-stream" },
+                  });
+                }
+                // 3. Record the evidence metadata (storageKey links to the uploaded file).
+                const result = await (api as any).submitEvidence({
                   idempotencyKey: `ev-${Date.now()}`,
                   requestId: req.requestId,
-                  type: "DOCUMENT",
-                  storageKey: `evidence/${req.requestId}/mock-${Date.now()}.txt`,
-                  contentType: "text/plain",
-                  fileSizeBytes: 100,
+                  type: evidenceFile?.type.startsWith("image/") ? "PHOTO" : "DOCUMENT",
+                  storageKey: slot.storageKey,
+                  contentType: evidenceFile?.type || "application/octet-stream",
+                  fileSizeBytes: evidenceFile?.size ?? 0,
                   description: evidenceDesc || "Work completed",
                 });
+                setLastEvidenceId(result.evidenceId);
                 setEvidenceDesc("");
-              })}>
+                setEvidenceFile(null);
+              })} disabled={!evidenceFile && !evidenceDesc}>
                 📎 Submit Evidence
               </Btn>
+
+              {lastEvidenceId && (
+                <Btn variant="ghost" size="xs" onClick={async () => {
+                  const r = await (api as any).getEvidenceDownloadToken(lastEvidenceId);
+                  window.open(r.downloadUrl, "_blank");
+                }}>
+                  🔗 View uploaded evidence
+                </Btn>
+              )}
 
               {/* Approval request */}
               <div style={{ marginTop: "0.5rem" }}>

@@ -1,4 +1,4 @@
-import { Scope, AuthCognito, DistributedTable } from "@aws-blocks/blocks";
+import { Scope, AuthCognito, DistributedTable, FileBucket } from "@aws-blocks/blocks";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 import {
   MaintenanceRequestSchema,
@@ -141,4 +141,31 @@ export const digestsTable = new DistributedTable<Digest, { partitionKey: "tenant
 export const agentTurnsTable = new DistributedTable<AgentTurn, { partitionKey: "tenantId"; sortKey: "turnId" }>(scope, "agent-turns", {
   schema: outputSchema<AgentTurn>(AgentTurnSchema),
   key: { partitionKey: "tenantId", sortKey: "turnId" } as const,
+});
+
+// ---------------------------------------------------------------------------
+// Evidence storage — FileBucket (S3 on AWS, local filesystem mock in dev)
+//
+// Storage key convention: evidence/<tenantId>/<communityId>/<requestId>/<evidenceId>
+// Operations expose pre-signed upload/download URLs; the bucket itself is never
+// publicly accessible. Upload URLs expire in 15 minutes; download URLs in 1 hour.
+//
+// CORS allows PUT from any origin so the browser can upload directly to S3
+// without proxying through Lambda.
+// ---------------------------------------------------------------------------
+
+export const evidenceBucket = new FileBucket(scope, "evidence", {
+  corsRules: [
+    {
+      allowedOrigins: ["*"],
+      allowedMethods: ["PUT", "GET"],
+      allowedHeaders: ["Content-Type", "Content-Length"],
+      maxAge: 3600,
+    },
+  ],
+  lifecycleRules: [
+    // Expire temporary voice transcription files after 30 days (Task 4).
+    { prefix: "voice/", expirationDays: 30 },
+  ],
+  removalPolicy: "retain",
 });

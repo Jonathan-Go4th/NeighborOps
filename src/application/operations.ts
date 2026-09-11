@@ -60,6 +60,7 @@ import {
   notificationsTable,
   digestsTable,
   agentTurnsTable,
+  evidenceBucket,
 } from "../adapters/blocks/resources.js";
 import { resolveUser, requireCommunity, canReadRequest } from "./identity.js";
 import { buildNewRequest, transitionRequest } from "./requests.js";
@@ -88,10 +89,6 @@ import {
   scheduleAssignmentTimeout,
   scheduleReminder,
 } from "../adapters/local/workflow.js";
-import {
-  createUploadToken,
-  createDownloadToken,
-} from "../adapters/local/evidence-store.js";
 
 function now(): Date {
   return new Date();
@@ -550,7 +547,7 @@ export function createOperations(context: BlocksContext) {
     },
 
     // -------------------------------------------------------------------------
-    // Get evidence upload token (before actual upload)
+    // Evidence upload / download — pre-signed S3 URLs via FileBucket
     // -------------------------------------------------------------------------
 
     async getEvidenceUploadToken(requestId: string) {
@@ -560,16 +557,38 @@ export function createOperations(context: BlocksContext) {
       if (request.status !== "IN_PROGRESS") throw new Error("Evidence can only be uploaded for IN_PROGRESS requests");
 
       const evidenceId = uuidv4();
-      const token = createUploadToken({ requestId, evidenceId, now: now() });
-      return { token: token.token, storageKey: token.storageKey, evidenceId, expiresAt: token.expiresAt };
+      // Storage key follows the convention in Architecture §11:
+      // evidence/<tenantId>/<communityId>/<requestId>/<evidenceId>
+      const storageKey = `evidence/${user.tenantId}/${request.submittedForCommunityId}/${requestId}/${evidenceId}`;
+      const uploadUrl = await evidenceBucket.putUrl(storageKey, {
+        expiresIn: 15 * 60, // 15 minutes — worker must upload promptly
+        contentType: "image/jpeg", // browser may override; validated at submit
+      });
+      return { uploadUrl, storageKey, evidenceId };
     },
 
     async getEvidenceDownloadToken(evidenceId: string) {
       const user = await resolveUser(context);
       const ev = await evidence.get({ tenantId: user.tenantId, evidenceId: IdSchema.parse(evidenceId) });
       if (!ev) throw new Error("Evidence not found");
-      const token = createDownloadToken({ storageKey: ev.storageKey, now: now() });
-      return { token: token.token, expiresAt: token.expiresAt };
+      // Verify the caller's tenant owns this evidence record before issuing a URL.
+      if (ev.tenantId !== user.tenantId) throw new Error("Evidence access denied");
+      const downloadUrl = await evidenceBucket.getUrl(ev.storageKey, {
+        expiresIn: 60 * 60, // 1 hour
+      });
+      return { downloadUrl };
+    },
+
+    async listEvidence(requestId: string) {
+      const user = await resolveUser(context);
+      const request = await requests.get({ tenantId: user.tenantId, requestId: IdSchema.parse(requestId) });
+      if (!request) throw new Error("Request not found");
+      if (!await canReadRequest(user, request)) throw new Error("Request access denied");
+      const result: import("../domain/schemas.js").Evidence[] = [];
+      for await (const ev of evidence.query({ where: { tenantId: { equals: user.tenantId } } })) {
+        if (ev.requestId === requestId) result.push(ev);
+      }
+      return result.sort((a, b) => a.uploadedAt.localeCompare(b.uploadedAt));
     },
 
     // -------------------------------------------------------------------------

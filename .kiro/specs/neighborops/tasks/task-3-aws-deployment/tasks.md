@@ -37,11 +37,19 @@ Deploy the local MVP to an AWS development environment and verify parity with lo
       requires a live deploy — remains unchecked until confirmed on AWS.
 
 - [ ] Verify S3 evidence uploads and restricted downloads.
-      Blocked: no `FileBucket` Block is wired. The current evidence adapter
-      stores metadata only (`adapters/local/evidence-store.ts`). S3 binary
-      upload/download requires a `FileBucket` Block in `resources.ts` and
-      pre-signed URL wiring in `operations.ts`. This is required for Task 3
-      acceptance and must be implemented before deployment.
+      Implementation complete: `FileBucket` Block added to `resources.ts` as
+      `evidenceBucket`. `getEvidenceUploadToken` now returns a pre-signed
+      `uploadUrl` (15-minute TTL) via `evidenceBucket.putUrl()`. 
+      `getEvidenceDownloadToken` returns a pre-signed `downloadUrl` (1-hour
+      TTL) via `evidenceBucket.getUrl()`. The local token adapter
+      (`adapters/local/evidence-store.ts`) is no longer used by `operations.ts`
+      (kept for any direct test usage). Storage keys follow the Architecture §11
+      convention: `evidence/<tenantId>/<communityId>/<requestId>/<evidenceId>`.
+      Tenant ownership is verified before issuing a download URL. CORS rules
+      allow browser direct-upload (PUT). Lifecycle rule expires `voice/` prefix
+      after 30 days (Task 4 voice intake).
+      Local mock: 204/204 tests pass. Live S3 verification requires a
+      deployed stack — remains unchecked until confirmed on AWS.
 
 - [ ] Verify SQS/Lambda background jobs and retries.
       Blocked: no `AsyncJob` Block is wired. The local workflow adapter
@@ -102,7 +110,7 @@ checks, same domain schemas.
 - [x] `.github/workflows/ci.yml` — build, typecheck and test on every push
 - [x] `.github/workflows/deploy.yml` — manual CDK deploy to us-east-1 via OIDC
 - [x] `aws-blocks/index.cdk.ts` — us-east-1 region, log retention, budget alarm
-- [x] `src/adapters/blocks/resources.ts` — AuthCognito replacing AuthBasic
+- [x] `src/adapters/blocks/resources.ts` — AuthCognito replacing AuthBasic; `evidenceBucket` FileBucket added
 - [x] `aws-blocks/scripts/setup-local.ts` — admin provisioning path for seeding
 - [x] `tests/parity/cloud-smoke.test.ts` — HTTP parity tests for deployed stack
 - [x] `npm run reset:local` and `npm run test:parity` scripts
@@ -117,7 +125,6 @@ evidence storage, background jobs, scheduled work and Bedrock inference.
 (198/198 tests pass). Three items are blocked by missing Building Blocks that
 must be implemented before a complete deployment is possible:
 
-1. `FileBucket` Block — required for S3 evidence uploads (Task 3)
 2. `AsyncJob` Block — required for durable background jobs (Task 3)
 3. `CronJob` Block — required for EventBridge scheduled digest (Task 3)
 4. `Agent` Block + Strands coordinator — required for Bedrock inference
