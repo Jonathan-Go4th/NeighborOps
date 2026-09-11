@@ -1,11 +1,32 @@
 ﻿.venv/
 __pycache__/
-.env
 
-# AWS Blocks
-.blocks-sandbox
+# Environment — never commit secrets or local configuration
+.env
+*.env.local
+
+# AWS CDK synthesis output
 cdk.out/
+
+# AWS Blocks local sandbox state and generated client
+.blocks-sandbox/
 aws-blocks/client.js
 aws-blocks/blocks.spec.json
 
+# Node
 node_modules/
+dist/
+
+# Test artefacts
+test-results/
+playwright-report/
+
+# Local data store (Blocks local persistence — synthetic demo data only)
+# Auth-user and auth-code stores contain hashed credentials; keep them local.
+.bb-data/neighborops-auth-users/
+.bb-data/neighborops-auth-codes/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+*.log
