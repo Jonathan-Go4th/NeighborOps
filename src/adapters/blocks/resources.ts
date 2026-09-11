@@ -1,4 +1,4 @@
-import { Scope, AuthBasic, DistributedTable } from "@aws-blocks/blocks";
+import { Scope, AuthCognito, DistributedTable } from "@aws-blocks/blocks";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 import {
   MaintenanceRequestSchema,
@@ -38,13 +38,31 @@ const outputSchema = <T>(schema: unknown) => schema as StandardSchemaV1<T>;
 export const scope = new Scope("neighborops");
 
 // ---------------------------------------------------------------------------
-// Authentication — AuthBasic for Stage 1
-// Swap to AuthCognito in Stage 3 deployment without changing business logic.
+// Authentication — AuthCognito for Stage 3+ deployment.
+// Locally: in-process mock with the same API surface (no real Cognito calls).
+// On AWS: provisions a Cognito User Pool in us-east-1 via the CDK stack.
+//
+// selfSignUp: false  — all accounts are admin-provisioned; residents cannot
+//                      self-register, preventing unbound accounts.
+// admin: { actions: ['lifecycle'] }
+//                   — enables auth.admin.createUser() and setUserPassword()
+//                      used by setup-local.ts and the CI seed helper.
+// signInWith: 'username'
+//                   — demo logins are username.demo strings, not emails.
 // ---------------------------------------------------------------------------
 
-export const auth = new AuthBasic(scope, "auth", {
-  passwordPolicy: { minLength: 8 } as const,
-});
+export const auth = new AuthCognito(scope, "auth", {
+  passwordPolicy: {
+    minLength: 8,
+    requireUppercase: true,
+    requireLowercase: true,
+    requireDigits: true,
+    requireSymbols: true,
+  },
+  selfSignUp: false,
+  admin: { actions: ["lifecycle"] } as const,
+  signInWith: "username",
+} as const);
 
 export const authApi = auth.createApi();
 

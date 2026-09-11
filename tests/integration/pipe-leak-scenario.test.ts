@@ -46,6 +46,16 @@ async function signedInContext(username: string, password: string): Promise<Bloc
   return context(setCookie.split(";", 1)[0]);
 }
 
+// ---------------------------------------------------------------------------
+// Helpers — AuthCognito admin provisioning
+// ---------------------------------------------------------------------------
+
+/** Create a confirmed Cognito account using the admin path (no email confirmation). */
+async function adminCreateAccount(username: string, password: string): Promise<void> {
+  await resources.auth.admin.createUser(username, { suppressInvite: true });
+  await resources.auth.admin.setUserPassword(username, password, { permanent: true });
+}
+
 // -------------------------------------------------------------------------
 // Accounts
 // -------------------------------------------------------------------------
@@ -57,7 +67,9 @@ const ACCOUNTS = [
   { username: "guard.pipe", userId: "user-guard-001" },            // Security guard
 ];
 
-const PASSWORD = "pipe-test-pass-123";
+// Password must satisfy the AuthCognito policy: minLength 8, uppercase,
+// lowercase, digit, symbol — matching what the real Cognito User Pool enforces.
+const PASSWORD = "Test-pass-1!";
 
 before(async () => {
   await resources.communities.putBatch(seed.communities);
@@ -66,7 +78,7 @@ before(async () => {
   await resources.providers.putBatch(seed.providers);
 
   for (const acct of ACCOUNTS) {
-    await resources.auth.signUp(acct.username, PASSWORD);
+    await adminCreateAccount(acct.username, PASSWORD);
     await resources.identities.put({
       authUserId: acct.username,
       tenantId: seed.TENANT_AMC,
